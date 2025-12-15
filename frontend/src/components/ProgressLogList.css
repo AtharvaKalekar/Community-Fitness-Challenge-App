@@ -1,0 +1,179 @@
+/* Progress Log List Styling */
+
+.progress-log-list-container {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.progress-log-list-container h3 {
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.empty-logs {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #999;
+}
+
+.progress-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.progress-log-item {
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    border-left: 4px solid;
+}
+
+.progress-log-item.target-met {
+    background: #d1fae5;
+    border-left-color: #059669;
+}
+
+.progress-log-item.target-missed {
+    background: #fee2e2;
+    border-left-color: #dc2626;
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.log-date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.date-icon {
+    font-size: 1.25rem;
+}
+
+.target-indicator {
+    padding: 0.375rem 0.875rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.target-indicator.met {
+    background: #059669;
+    color: white;
+}
+
+.target-indicator.missed {
+    background: #dc2626;
+    color: white;
+}
+
+.log-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.log-metric {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.metric-icon-log {
+    font-size: 2rem;
+}
+
+.metric-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.metric-value-log {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.metric-target {
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.log-workout {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.workout-label {
+    font-weight: 600;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.workout-value {
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.log-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.notes-label {
+    font-weight: 600;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.notes-text {
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.log-footer {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.log-timestamp {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .progress-log-list-container {
+        padding: 1.5rem;
+    }
+
+    .log-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .progress-log-item {
+        padding: 1.25rem;
+    }
+}

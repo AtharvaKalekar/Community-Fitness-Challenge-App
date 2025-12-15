@@ -1,0 +1,304 @@
+/* Dashboard Styling - Premium Dark Theme */
+
+.dashboard-container {
+    min-height: calc(100vh - 80px);
+    /* Adjust for navbar */
+    background: url('/challenges-bg.png') no-repeat center center/cover;
+    background-attachment: fixed;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Dark overlay */
+.dashboard-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(8, 15, 30, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+    z-index: -1;
+}
+
+.dashboard-header {
+    margin-bottom: 3rem;
+    animation: fadeIn 0.8s ease-out;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    color: white;
+    font-weight: 800;
+}
+
+.user-role {
+    color: #cbd5e1;
+    font-size: 1rem;
+}
+
+.badge {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 0.5rem;
+}
+
+.dashboard-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2rem;
+    animation: slideUp 0.8s ease-out;
+}
+
+/* Info Cards (Profile & Challenges Container) */
+.info-card {
+    background: rgba(30, 41, 59, 0.6);
+    /* slate-800 with opacity */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.info-card h2 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Profile Section */
+.profile-info {
+    display: grid;
+    gap: 1rem;
+}
+
+.profile-info p {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1rem;
+    border-radius: 12px;
+    margin: 0;
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profile-info strong {
+    color: #94a3b8;
+    margin-right: 0.5rem;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+/* Challenges Section */
+.card-header-with-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.link-view-all {
+    color: #c084fc;
+    /* purple-400 */
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.link-view-all:hover {
+    color: #d8b4fe;
+    /* purple-300 */
+}
+
+.dashboard-challenges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Individual Challenge Card (Mini) */
+.dashboard-challenge-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.25rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-challenge-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+.challenge-card-header-small {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.metric-icon-small {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+}
+
+.dashboard-challenge-card h3 {
+    font-size: 1.1rem;
+    margin: 0;
+    color: white;
+}
+
+.challenge-card-body-small {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.challenge-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.stat-label {
+    color: #94a3b8;
+}
+
+.stat-value {
+    color: white;
+    font-weight: 600;
+}
+
+/* Progress Bar */
+.progress-bar {
+    flex-grow: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    margin: 0 1rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-gradient);
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+.progress-text {
+    color: #c084fc;
+    font-weight: 700;
+    width: 40px;
+    text-align: right;
+}
+
+/* Empty State */
+.empty-challenges {
+    text-align: center;
+    padding: 3rem;
+    color: #94a3b8;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+}
+
+.btn-browse-challenges {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--primary-gradient);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: var(--shadow-glow);
+    transition: transform 0.2s;
+}
+
+.btn-browse-challenges:hover {
+    transform: translateY(-2px);
+}
+
+.dashboard-actions {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.btn-logout {
+    background: transparent;
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 0.75rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 2rem 1rem;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .dashboard-challenges {
+        grid-template-columns: 1fr;
+    }
+}
